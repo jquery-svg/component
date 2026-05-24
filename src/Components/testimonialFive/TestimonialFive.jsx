@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 
 const TestimonialsFive = () => {
   const testimonials = [
@@ -6,29 +6,35 @@ const TestimonialsFive = () => {
       id: 1,
       name: "Customer",
       role: "Verified Buyer",
-      image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&h=150&fit=crop&crop=face",
+      image:
+        "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&h=150&fit=crop&crop=face",
       rating: 5,
-      quote: "The end and oney net waltey out monpy mind care writ she leed potnr to prdhate, and oup how walore o fa purchase.",
-      verified: true
+      quote:
+        "The end and oney net waltey out monpy mind care writ she leed potnr to prdhate, and oup how walore o fa purchase.",
+      verified: true,
     },
     {
       id: 2,
       name: "Customer",
       role: "Verified Buyer",
-      image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face",
+      image:
+        "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face",
       rating: 5,
-      quote: "The end and oney net waltey out monpy mind care writ she leed potnr to prdhate, and oup how walore o fa purchase.",
-      verified: true
+      quote:
+        "The end and oney net waltey out monpy mind care writ she leed potnr to prdhate, and oup how walore o fa purchase.",
+      verified: true,
     },
     {
       id: 3,
       name: "Customer",
       role: "Verified Buyer",
-      image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face",
+      image:
+        "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face",
       rating: 5,
-      quote: "The end and oney net waltey out monpy mind care writ she leed potnr to prdhate, and oup how walore o fa purchase.",
-      verified: true
-    }
+      quote:
+        "The end and oney net waltey out monpy mind care writ she leed potnr to prdhate, and oup how walore o fa purchase.",
+      verified: true,
+    },
   ];
 
   return (
@@ -36,7 +42,9 @@ const TestimonialsFive = () => {
       {/* Header */}
       <div className="max-w-6xl mx-auto text-center mb-12">
         <div className="inline-block bg-white px-6 py-2 rounded-full shadow-sm border mb-4">
-          <span className="text-sm font-medium tracking-widest text-gray-600">TERO HERO</span>
+          <span className="text-sm font-medium tracking-widest text-gray-600">
+            TERO HERO
+          </span>
         </div>
         <h2 className="text-5xl font-bold text-gray-900 tracking-tight">
           What Our Happy Customers Say
@@ -55,15 +63,15 @@ const TestimonialsFive = () => {
           </button>
 
           {testimonials.map((testimonial) => (
-            <div 
+            <div
               key={testimonial.id}
               className="bg-white rounded-3xl p-8 shadow-xl border border-gray-100 hover:shadow-2xl transition-all duration-300 relative"
             >
               {/* Profile Image */}
               <div className="flex justify-center -mt-2 mb-6">
                 <div className="w-24 h-24 rounded-full overflow-hidden border-4 border-white shadow-md">
-                  <img 
-                    src={testimonial.image} 
+                  <img
+                    src={testimonial.image}
                     alt={testimonial.name}
                     className="w-full h-full object-cover"
                   />
@@ -72,14 +80,20 @@ const TestimonialsFive = () => {
 
               {/* Name and Role */}
               <div className="text-center mb-4">
-                <h4 className="font-semibold text-xl text-gray-900">{testimonial.name}</h4>
-                <p className="text-amber-600 font-medium text-sm tracking-wider">{testimonial.role}</p>
+                <h4 className="font-semibold text-xl text-gray-900">
+                  {testimonial.name}
+                </h4>
+                <p className="text-amber-600 font-medium text-sm tracking-wider">
+                  {testimonial.role}
+                </p>
               </div>
 
               {/* Stars */}
               <div className="flex justify-center mb-6">
                 {[...Array(testimonial.rating)].map((_, i) => (
-                  <span key={i} className="text-2xl text-amber-400">★</span>
+                  <span key={i} className="text-2xl text-amber-400">
+                    ★
+                  </span>
                 ))}
               </div>
 
@@ -107,12 +121,12 @@ const TestimonialsFive = () => {
             <div className="text-4xl font-bold text-amber-400">10,000+</div>
             <div className="text-sm text-gray-400 mt-1">Happy Customers</div>
           </div>
-          
+
           <div>
             <div className="text-4xl font-bold text-amber-400">2.9/5</div>
             <div className="text-sm text-gray-400 mt-1">Review Ratings</div>
           </div>
-          
+
           <div className="flex flex-col items-center">
             <div className="flex gap-1 mb-1">
               <span className="text-2xl">🏆</span>
@@ -122,7 +136,7 @@ const TestimonialsFive = () => {
             </div>
             <div className="text-sm text-gray-400">Trust</div>
           </div>
-          
+
           <div>
             <div className="text-4xl font-bold text-amber-400">4.9/5</div>
             <div className="text-sm text-gray-400 mt-1">Average Rating</div>
