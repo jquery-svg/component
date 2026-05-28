@@ -17,7 +17,6 @@ const ProductsCard = ({product})=>{
                alt={product.name}
                 className="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-300 group-hover:opacity-100"
                  />
-
              <div className=" absolute top-28 px-5 left-12 z-10 flex justify-between items-center w-[200px] h-auto border border-black">
                 <div className="w-8 h-8 border border-black bg-white/90 backdrop-blur-sm rounded-full flex justify-center items-center shadow-xl hover:scale-110 transition">
                 <Heart size={20} className="text-red-500" fill="currentColor" />
@@ -31,7 +30,6 @@ const ProductsCard = ({product})=>{
  
             </div>
             </div>
-           
             <div className="pt-5 ps-3 flex justify-center gap-1 items-start flex-col">
                         <p className='text-[15px] text-[#91837c]'>Smart Home</p>      
             <h4 className=' text-sm '>{product.name}</h4>

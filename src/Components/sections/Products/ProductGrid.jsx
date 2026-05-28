@@ -38,15 +38,11 @@ const ProductGrid = () => {
      getProducts();
 
   },[]);
-   
-
-
-
   return (
     <div className="w-full ml-auto min-h-screen bg-white p-6 border border-black">
-      {/* Top Navbar */}
+    
       <div className="flex items-center justify-between border border-black p-4 mb-6">
-        {/* Left Icons */}
+    
         <div className="flex items-center gap-3">
           <div className="w-6 h-6 border border-black"></div>
           <div className="w-6 h-6 border border-black"></div>
@@ -54,7 +50,7 @@ const ProductGrid = () => {
           <div className="w-6 h-6 border border-black"></div>
         </div>
 
-        {/* Right Controls */}
+    
         <div className="flex items-center gap-4">
           <div className=" flex gap-2 border border-black px-4 py-2">
             <span className="text-sm font-medium">Show</span>

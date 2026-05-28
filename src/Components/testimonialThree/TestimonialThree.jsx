@@ -1,14 +1,10 @@
-
-import React from 'react';
-export default function Testimonialthree({data}) {
+import React from "react";
+export default function Testimonialthree({ data }) {
   return (
     <div className="w-full py-20 bg-gradient-to-b from-zinc-50 to-white overflow-hidden ">
       <div className="max-w-7xl mx-auto px-6">
         <div className="relative flex flex-col items-center">
-
-          {/* Floating Images */}
           <div className="relative w-full h-[520px] mb-16">
-
             <div className="absolute left-[5%] top-[30%] w-28 h-32 md:w-36 md:h-40 rounded-2xl overflow-hidden shadow-2xl ring-4 ring-white transition-all duration-300 hover:scale-105 z-10">
               <img
                 src={data[0].image}
@@ -95,9 +91,7 @@ export default function Testimonialthree({data}) {
             </div>
           </div>
 
-          {/* Content */}
           <div className="max-w-2xl mx-auto text-center relative z-40">
-
             <div className="inline-flex items-center gap-2 bg-white rounded-full px-5 py-1.5 shadow-sm border border-zinc-100 mb-6">
               <div className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></div>
 
@@ -122,7 +116,6 @@ export default function Testimonialthree({data}) {
               onClick={() => window.alert("Navigating to success stories...")}
             >
               Read Success Stories
-
               <span className="group-hover:translate-x-1 transition-transform">
                 →
               </span>
@@ -139,10 +132,9 @@ export default function Testimonialthree({data}) {
                 <span className="font-semibold">CNBC</span>
               </div>
             </div>
-
           </div>
         </div>
       </div>
     </div>
   );
-} 
+}

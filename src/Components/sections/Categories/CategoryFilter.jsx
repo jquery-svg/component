@@ -1,15 +1,9 @@
-// CategoryFilter.jsx
-
 import { Search } from "lucide-react";
 
 const CategoryFilter = () => {
   return (
     <div className=" pb-1 pt-16">
-      <h2 className="text-[22px] font-bold mb-2">
-        All Categories
-      </h2>
-
-      {/* Search */}
+      <h2 className="text-[22px] font-bold mb-2">All Categories</h2>
       <div className="relative mb-2">
         <input
           type="text"
@@ -22,8 +16,6 @@ const CategoryFilter = () => {
           className="absolute top-1/2 right-3 -translate-y-1/2 text-gray-500"
         />
       </div>
-
-      {/* Categories */}
       <div className="flex flex-col ps-5">
         <label className="flex items-center justify-between">
           <div className="flex items-center gap-3">
@@ -35,7 +27,6 @@ const CategoryFilter = () => {
             4
           </span>
         </label>
-
         <label className="flex items-center justify-between">
           <div className="flex items-center gap-3">
             <input type="checkbox" />
@@ -46,7 +37,6 @@ const CategoryFilter = () => {
             3
           </span>
         </label>
-
         <label className="flex items-center justify-between">
           <div className="flex items-center gap-3">
             <input type="checkbox" />
@@ -57,7 +47,6 @@ const CategoryFilter = () => {
             4
           </span>
         </label>
-
         <label className="flex items-center justify-between">
           <div className="flex items-center gap-3">
             <input type="checkbox" />
@@ -68,7 +57,6 @@ const CategoryFilter = () => {
             5
           </span>
         </label>
-
         <label className="flex items-center justify-between">
           <div className="flex items-center gap-3">
             <input type="checkbox" />
@@ -79,7 +67,6 @@ const CategoryFilter = () => {
             4
           </span>
         </label>
-
         <label className="flex items-center justify-between">
           <div className="flex items-center gap-3">
             <input type="checkbox" />
@@ -90,7 +77,6 @@ const CategoryFilter = () => {
             11
           </span>
         </label>
-
         <label className="flex items-center justify-between">
           <div className="flex items-center gap-3">
             <input type="checkbox" />
@@ -101,7 +87,6 @@ const CategoryFilter = () => {
             4
           </span>
         </label>
-
         <label className="flex items-center justify-between">
           <div className="flex items-center gap-3">
             <input type="checkbox" />
@@ -112,7 +97,6 @@ const CategoryFilter = () => {
             6
           </span>
         </label>
-
         <label className="flex items-center justify-between">
           <div className="flex items-center gap-3">
             <input type="checkbox" />
@@ -124,7 +108,6 @@ const CategoryFilter = () => {
           </span>
         </label>
       </div>
-
       <button className="mt-2 text-teal-600 font-medium text-sm ps-5">
         +1 more
       </button>

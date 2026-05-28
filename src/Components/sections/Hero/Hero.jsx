@@ -17,7 +17,6 @@ const Banner = () => {
           <div className="flex items-center gap-6">
             <div>
               <p className=" text-sm font-semibold uppercase">Now On Sale</p>
-
               <h2 className="text-3xl font-bold text-yellow-400">45% Flat</h2>
             </div>
             <button className="bg-black text-white px-8 py-4 rounded-xl  font-semibold hover:bg-gray-900">
