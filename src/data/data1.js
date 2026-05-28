@@ -1,5 +1,6 @@
 export const testimoniaOne = {
   sectionTitle: "Our Trusted Clients",
+  subSectionTitle: "Our Trusted Clients",
   testimonials: [
     {
       id: 1,

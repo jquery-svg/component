@@ -1,15 +1,15 @@
 
 import React from 'react';
-export default function TrustedByLeaders({data}) {
+export default function Testimonialthree({data}) {
   return (
-    <div className="w-full py-20 bg-gradient-to-b from-zinc-50 to-white overflow-hidden">
+    <div className="w-full py-20 bg-gradient-to-b from-zinc-50 to-white overflow-hidden ">
       <div className="max-w-7xl mx-auto px-6">
         <div className="relative flex flex-col items-center">
 
           {/* Floating Images */}
           <div className="relative w-full h-[520px] mb-16">
 
-            <div className="absolute left-[5%] top-[8%] w-28 h-28 md:w-36 md:h-36 rounded-2xl overflow-hidden shadow-2xl ring-4 ring-white rotate-[-8deg] hover:rotate-0 transition-all duration-300 hover:scale-105 z-10">
+            <div className="absolute left-[5%] top-[30%] w-28 h-32 md:w-36 md:h-40 rounded-2xl overflow-hidden shadow-2xl ring-4 ring-white transition-all duration-300 hover:scale-105 z-10">
               <img
                 src={data[0].image}
                 alt={data[0].name}
@@ -17,7 +17,7 @@ export default function TrustedByLeaders({data}) {
               />
             </div>
 
-            <div className="absolute left-[22%] top-[2%] w-24 h-24 md:w-32 md:h-32 rounded-2xl overflow-hidden shadow-2xl ring-4 ring-white rotate-[6deg] hover:rotate-0 transition-all duration-300 hover:scale-105 z-20">
+            <div className="absolute left-[18%] top-[8%] w-28 h-32 md:w-36 md:h-40 rounded-2xl overflow-hidden shadow-2xl ring-4 ring-white transition-all duration-300 hover:scale-105 z-20">
               <img
                 src={data[1].image}
                 alt={data[1].name}
@@ -25,7 +25,7 @@ export default function TrustedByLeaders({data}) {
               />
             </div>
 
-            <div className="absolute left-1/2 -translate-x-[50%] top-[12%] w-28 h-28 md:w-36 md:h-36 rounded-2xl overflow-hidden shadow-2xl ring-4 ring-white -rotate-[4deg] hover:rotate-0 transition-all duration-300 hover:scale-105 z-30">
+            <div className="absolute right-[57%] top-[30%] w-28 h-32 md:w-36 md:h-40 rounded-2xl overflow-hidden shadow-2xl ring-4 ring-white transition-all duration-300 hover:scale-105 z-30">
               <img
                 src={data[2].image}
                 alt={data[2].name}
@@ -33,7 +33,7 @@ export default function TrustedByLeaders({data}) {
               />
             </div>
 
-            <div className="absolute right-[18%] top-[5%] w-32 h-32 md:w-40 md:h-40 rounded-3xl overflow-hidden shadow-2xl ring-4 ring-white rotate-[8deg] hover:rotate-0 transition-all duration-300 hover:scale-105 z-10">
+            <div className="absolute right-[44%] top-[8%] w-28 h-32 md:w-36 md:h-40 rounded-2xl overflow-hidden shadow-2xl ring-4 ring-white transition-all duration-300 hover:scale-105 z-10">
               <img
                 src={data[3].image}
                 alt={data[3].name}
@@ -41,7 +41,7 @@ export default function TrustedByLeaders({data}) {
               />
             </div>
 
-            <div className="absolute left-[8%] bottom-[22%] w-32 h-32 md:w-40 md:h-40 rounded-3xl overflow-hidden shadow-2xl ring-4 ring-white -rotate-[12deg] hover:rotate-0 transition-all duration-300 hover:scale-105 z-20">
+            <div className="absolute left-[5%] top-[72%] w-28 h-32 md:w-36 md:h-40 rounded-2xl overflow-hidden shadow-2xl ring-4 ring-white transition-all duration-300 hover:scale-105 z-10">
               <img
                 src={data[4].image}
                 alt={data[4].name}
@@ -49,7 +49,7 @@ export default function TrustedByLeaders({data}) {
               />
             </div>
 
-            <div className="absolute left-[28%] bottom-[8%] w-24 h-24 md:w-32 md:h-32 rounded-2xl overflow-hidden shadow-2xl ring-4 ring-white rotate-[5deg] hover:rotate-0 transition-all duration-300 hover:scale-105 z-30">
+            <div className="absolute left-[18%] top-[50%] w-28 h-32 md:w-36 md:h-40 rounded-2xl overflow-hidden shadow-2xl ring-4 ring-white transition-all duration-300 hover:scale-105 z-30">
               <img
                 src={data[5].image}
                 alt={data[5].name}
@@ -57,7 +57,7 @@ export default function TrustedByLeaders({data}) {
               />
             </div>
 
-            <div className="absolute right-[12%] bottom-[18%] w-28 h-28 md:w-36 md:h-36 rounded-2xl overflow-hidden shadow-2xl ring-4 ring-white -rotate-[7deg] hover:rotate-0 transition-all duration-300 hover:scale-105 z-20">
+            <div className="absolute right-[31%] top-[30%] w-28 h-32 md:w-36 md:h-40 rounded-2xl overflow-hidden shadow-2xl ring-4 ring-white transition-all duration-300 hover:scale-105 z-20">
               <img
                 src={data[6].image}
                 alt={data[6].name}
@@ -65,10 +65,31 @@ export default function TrustedByLeaders({data}) {
               />
             </div>
 
-            <div className="absolute right-[6%] bottom-[4%] w-20 h-20 md:w-28 md:h-28 rounded-2xl overflow-hidden shadow-2xl ring-4 ring-white rotate-[10deg] hover:rotate-0 transition-all duration-300 hover:scale-105 z-10">
+            <div className="absolute right-[18%] top-[8%] w-28 h-32 md:w-36 md:h-40 rounded-2xl overflow-hidden shadow-2xl ring-4 ring-white transition-all duration-300 hover:scale-105 z-10">
               <img
                 src={data[7].image}
                 alt={data[7].name}
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <div className="absolute right-[18%] top-[50%] w-28 h-32 md:w-36 md:h-40 rounded-2xl overflow-hidden shadow-2xl ring-4 ring-white transition-all duration-300 hover:scale-105 z-10">
+              <img
+                src={data[8].image}
+                alt={data[8].name}
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <div className="absolute right-[5%] top-[30%] w-28 h-32 md:w-36 md:h-40 rounded-2xl overflow-hidden shadow-2xl ring-4 ring-white transition-all duration-300 hover:scale-105 z-10">
+              <img
+                src={data[9].image}
+                alt={data[9].name}
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <div className="absolute right-[5%] top-[72%] w-28 h-32 md:w-36 md:h-40 rounded-2xl overflow-hidden shadow-2xl ring-4 ring-white transition-all duration-300 hover:scale-105 z-10">
+              <img
+                src={data[9].image}
+                alt={data[9].name}
                 className="w-full h-full object-cover"
               />
             </div>

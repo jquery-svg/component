@@ -10,7 +10,7 @@ stats: [
   },
   {
     id: 2,
-    label: "Veairit Stions",
+    label: "Review Ratings",
     value: 2.9,
   },
   {

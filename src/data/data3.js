@@ -54,4 +54,18 @@ export const testimonialPeople = [
     image:
       "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&h=400&fit=crop",
   },
+  {
+    id: 9,
+    name: "Meera Iyer",
+    role: "Product Manager",
+    image:
+      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop",
+  },
+  {
+    id: 10,
+    name: "Meera Iyer",
+    role: "Product Manager",
+    image:
+      "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&h=400&fit=crop",
+  },
 ];
