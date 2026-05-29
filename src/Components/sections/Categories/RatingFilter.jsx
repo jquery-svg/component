@@ -30,7 +30,6 @@ const RatingFilter = () => {
               <FaStar color="#008060" size={14} />
               <FaStar color="#008060" size={14} />
               <FaStar color="#008060" size={14} />
-
               <span className="text-sm ml-1">4 & Up</span>
             </div>
           </div>

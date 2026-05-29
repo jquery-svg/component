@@ -1,15 +1,109 @@
+import { useEffect,useState } from "react";
 import SidebarFilters from "../layout/Sidebar/SidebarFilters";
 import ProductGrid from "../sections/Products/ProductGrid";
+import axios from "axios";
+import CategorySlider from "../sections/Hero/HeroSlider";
+import Banner from "../sections/Hero/Hero";
+
 const ShopLayout = () => {
+  const [products , setProducts] = useState([]);
+  const [loader , setLoader] = useState(false);
+  const [erorr , setErorr] = useState(false);
+  const [productsHover , setProductsHover] = useState(null);
+  const [categories, setCategories] = useState([]);
+  const [prices , setPrices] = useState([]);
+  const [Customcategories, setCustomCategories] = useState([  {
+    id: 13,
+    name: "Shop All",
+    image: "",
+    bg: "bg-white",
+    text: "text-black",
+    label:"All"
+  },
+  {
+    id: 14,
+    name: "New Arrivals",
+    image: "",
+    bg: "bg-[#dcebe3]",
+    label: "NEW",
+  },
+  {
+    id: 15,
+    name: "Sale",
+    image: "",
+    bg: "bg-[#f3e2e2]",
+    text: "text-[#d32f2f]",
+    label: "SALE",
+  },
+  {
+    id: 16,
+    name: "Daily Deals",
+    image:"https://xstore.8theme.com/elementor3/electronic-mega-market/wp-content/uploads/sites/4/2023/11/Image-product-5.1-min.jpg",
+  },
+]);
+
+
+  useEffect(()=>{
+    
+     const getProducts = async ()=>{
+      try {
+         setLoader(true);
+         const response = await axios.get("/api/wp-json/wc/store/products"); 
+         const filterData =  response.data.map((product)=>(
+           {
+             id:product.id,
+             name:product.name,
+             categories:product.categories,
+             images:product.images,
+             prices:product.prices,
+             rating:product.average_rating,
+             on_sale:product.on_sale,
+            }      
+          ))
+          const categoriesFilter = response.data[0].categories;
+         
+               const categoriesImages = filterData.map((productImages)=>(
+                 {
+                  images:productImages.images[0]
+                 }
+               ))
+               const updateCategories = categoriesFilter.map((item,index)=>(
+                {...item,image:categoriesImages[index]?.images?.src,}
+               ))
+               setCategories([...Customcategories,...updateCategories])
+              
+           const filterPrices = response.data.map((product) => {
+                  const { prices, ...rest } = product.prices;
+
+                          return {
+                             ...rest,
+                             ...prices,
+                                        };
+                                   });
+               setPrices(filterPrices)   
+          setProducts(filterData);
+         setLoader(false);
+      } catch (error) {
+        console.log(erorr);
+        setErorr(true);
+      }
+     }
+     getProducts();
+  },[]);
+
+
+
   return (
-    <>
+    <> 
+      <Banner/>
+      <CategorySlider data={categories}/>
       <div className="flex gap-8  px-16">
         <div className="w-[300px] shrink-0">
-          <SidebarFilters />
+          <SidebarFilters  data={{categories,loader,prices}} />
         </div>
 
         <div className="flex-1">
-          <ProductGrid />
+          <ProductGrid  data={{products,loader,erorr,productsHover,setProductsHover}}/>
         </div>
       </div>
     </>

@@ -1,46 +1,67 @@
-const PriceFilter = () => {
+import { useState } from "react";
+
+const PriceFilter = (props) => {
+  console.log(props.data);
+  const priceRanges = [
+    {
+      id: 1,
+      min: 0,
+      max: 500,
+    },
+    {
+      id: 2,
+      min: 500,
+      max: 1000,
+    },
+    {
+      id: 3,
+      min: 1000,
+      max: 1500,
+    },
+    {
+      id: 4,
+      min: 1500,
+      max: 2000,
+    },
+  ];
+  const [selectedPrice, setSelectedPrice] = useState(null);
+
   return (
-    <div className="border-b border-gray-300 pb-6">
-      <h2 className="text-[22px] font-bold mb-5">Filter By Price</h2>
+    <div className=" w-60 border-b border-gray-300 pb-6">
+      <h2 className="text-[22px] font-bold mb-2">Filter By Price</h2>
 
-      <div className="flex flex-col gap-4">
-        <label className="flex items-center gap-3">
-          <input type="checkbox" />
-          <p className="text-[15px]">$0 - $500.00</p>
-        </label>
-
-        <label className="flex items-center gap-3">
-          <input type="checkbox" />
-          <p className="text-[15px]">$500.00-$1,000.00</p>
-        </label>
-
-        <label className="flex items-center gap-3">
-          <input type="checkbox" />
-          <p className="text-[15px]">$1,000.00-$1,500.00</p>
-        </label>
-
-        <label className="flex items-center gap-3">
-          <input type="checkbox" />
-          <p className="text-[15px]">$1,500.00-$2,000.00</p>
-        </label>
+      <div className="flex justify-center ps-5 items-start flex-col gap-1">
+        {priceRanges.map((range) => (
+          <label key={range.id} className="flex items-center gap-3">
+            <input
+              type="checkbox"
+              checked={selectedPrice === range.id}
+              onChange={() => setSelectedPrice(range.id)}
+            />
+            <span className="text-[16px]">
+              ${range.min.toFixed(2).toLocaleString()} - $
+              {range.max.toFixed(2).toLocaleString()}
+            </span>
+          </label>
+        ))}
       </div>
 
-      <div className="flex gap-3 mt-5">
+      <div className="flex  gap-3 mt-3 p-2 ">
         <input
-          type="text"
+          type="number"
           placeholder="Min"
-          className="w-full h-[42px] border border-gray-300 rounded-md px-3 outline-none bg-white"
+          className="w-[50px] h-[40px] text-center text-[14px] border border-gray-300 rounded-md  outline-none bg-white"
         />
 
         <input
-          type="text"
+          type="number"
           placeholder="Max"
-          className="w-full h-[42px] border border-gray-300 rounded-md px-3 outline-none bg-white"
+          className="w-[50px] text-center h-[40px] text-[14px] border border-gray-300 rounded-md outline-none bg-white"
         />
+        <button className="w-24 h-[40px] bg-[#008060] hover:bg-black transition-all duration-500 text-sm rounded-lg text-white font-semibold ">
+          APPLY
+        </button>
       </div>
-      <button className="w-full h-[45px] bg-[#008060] rounded-lg text-white font-semibold mt-4">
-        APPLY
-      </button>
     </div>
   );
 };

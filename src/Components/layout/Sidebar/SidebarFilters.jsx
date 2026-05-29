@@ -1,19 +1,24 @@
-// SidebarFilters.jsx
-
+import BrandsFilter from "../../sections/Categories/BrandsFilter";
 import CategoryFilter from "../../sections/Categories/CategoryFilter";
+import FilterByColor from "../../sections/Categories/FilterByColor";
 import PriceFilter from "../../sections/Categories/PriceFilter";
 import ProductStatusFilter from "../../sections/Categories/ProductStatusFilter";
 import RatingFilter from "../../sections/Categories/RatingFilter";
+import SocialLinks from "../../sections/Categories/SocialLinks";
 
 
 
-const SidebarFilters = () => {
+const SidebarFilters = (props) => {
+  
   return (
     <div className="w-full bg-[#F5F5F5] p-5 rounded-xl flex flex-col gap-8">
-      <CategoryFilter />
-      <PriceFilter />
-      <RatingFilter />
-      <ProductStatusFilter />
+      <CategoryFilter data={props.data} />
+      <PriceFilter data={props.data.prices} />
+      <RatingFilter data={props} />
+      <ProductStatusFilter data={props} />
+      <FilterByColor/>
+      <BrandsFilter/>
+      <SocialLinks/>
     </div>
   );
 };
