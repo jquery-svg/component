@@ -6,14 +6,11 @@ import ProductStatusFilter from "../../sections/Categories/ProductStatusFilter";
 import RatingFilter from "../../sections/Categories/RatingFilter";
 import SocialLinks from "../../sections/Categories/SocialLinks";
 
-
-
 const SidebarFilters = (props) => {
-  
   return (
     <div className="w-full bg-[#F5F5F5] p-5 rounded-xl flex flex-col gap-8">
       <CategoryFilter data={props.data} />
-      <PriceFilter data={props.data.prices} />
+      <PriceFilter data={props.data} />
       <RatingFilter data={props} />
       <ProductStatusFilter data={props} />
       <FilterByColor/>

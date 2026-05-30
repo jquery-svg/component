@@ -3,6 +3,9 @@ import { ShoppingCart, Heart, MessageCircle, Eye } from "lucide-react";
 import { FaStar } from "react-icons/fa";
 const ProductsCard = (props) => {
   const { product, productsHover } = props.product;
+
+
+  
   return (
     <>
       <div className=" w-full h-full">
@@ -11,12 +14,12 @@ const ProductsCard = (props) => {
             <img
               src={product.images?.[0]?.src}
               alt={product?.name}
-              className="absolute inset-0 w-full h-full object-cover transition-opacity duration-300 group-hover:opacity-0"
+              className="absolute  object-cover transition-opacity duration-300 group-hover:opacity-0"
             />
             <img
               src={product.images?.[1]?.src}
               alt={product.name}
-              className="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+              className="absolute inset-0 w-full h-full object-contain opacity-0 transition-opacity duration-300 group-hover:opacity-100"
             />
             {productsHover === product.id ? (
               <div className=" absolute top-28 px-5 left-12 z-10 flex justify-between items-center w-[200px] h-auto ">
@@ -49,8 +52,7 @@ const ProductsCard = (props) => {
               )}
             </div>
             <div className="flex gap-2">
-              <span className="text-[15px] text-[#91837c]">$149.70</span>
-              <span className="text-[15px] text-[#91837c]">$130.00</span>
+              <span className="text-[15px] text-[#91837c]">{product.prices.currency_symbol}{Number(product.prices.price).toLocaleString()}</span>
             </div>
           </div>
         </div>

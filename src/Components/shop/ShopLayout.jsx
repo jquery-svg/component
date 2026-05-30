@@ -41,7 +41,14 @@ const ShopLayout = () => {
     image:"https://xstore.8theme.com/elementor3/electronic-mega-market/wp-content/uploads/sites/4/2023/11/Image-product-5.1-min.jpg",
   },
 ]);
+const [selectedPrice, setSelectedPrice] = useState(null);
 
+
+
+  const priceRanges = [{id: 1,min: 0,max: 5000,},
+                    {id: 2,min: 5000,max: 10000,},
+                    {id: 3,min: 10000,max: 15000,},
+                    {id: 4,min: 15000,max: 20000,},];
 
   useEffect(()=>{
     
@@ -93,17 +100,36 @@ const ShopLayout = () => {
 
 
 
+ const maxPrice = products.map((item)=>((Number(item.price)))).reduce((acc , curVal)=> acc + curVal,0);
+ const selectedPriceObj = priceRanges.find((rang)=> rang.id === selectedPrice);
+  const filterProducts = products.filter((product)=>{
+    if (!selectedPriceObj) {
+      return products
+    }else{
+      const price = Number(product.prices.price)
+      return(
+        price >= selectedPriceObj.min && price <= selectedPriceObj.max
+      )
+
+    }
+    
+  })
+
+
+  
+  
+
   return (
     <> 
       <Banner/>
       <CategorySlider data={categories}/>
-      <div className="flex gap-8  px-16">
+      <div className="flex gap-8  px-10">
         <div className="w-[300px] shrink-0">
-          <SidebarFilters  data={{categories,loader,prices}} />
+          <SidebarFilters  data={{categories,loader,priceRanges,setSelectedPrice ,selectedPrice}} />
         </div>
 
         <div className="flex-1">
-          <ProductGrid  data={{products,loader,erorr,productsHover,setProductsHover}}/>
+          <ProductGrid  data={{filterProducts,loader,erorr,productsHover,setProductsHover}}/>
         </div>
       </div>
     </>

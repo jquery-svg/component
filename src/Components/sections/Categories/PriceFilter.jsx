@@ -1,30 +1,14 @@
 import { useState } from "react";
 
 const PriceFilter = (props) => {
-  console.log(props.data);
-  const priceRanges = [
-    {
-      id: 1,
-      min: 0,
-      max: 500,
-    },
-    {
-      id: 2,
-      min: 500,
-      max: 1000,
-    },
-    {
-      id: 3,
-      min: 1000,
-      max: 1500,
-    },
-    {
-      id: 4,
-      min: 1500,
-      max: 2000,
-    },
-  ];
-  const [selectedPrice, setSelectedPrice] = useState(null);
+
+
+// console.log(props);
+
+ const {priceRanges , setSelectedPrice ,selectedPrice} = props.data;
+//  console.log(priceRanges);
+//  console.log(setSelectedPrice);
+ 
 
   return (
     <div className=" w-60 border-b border-gray-300 pb-6">
