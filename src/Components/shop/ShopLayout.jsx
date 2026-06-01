@@ -4,6 +4,7 @@ import ProductGrid from "../sections/Products/ProductGrid";
 import axios from "axios";
 import CategorySlider from "../sections/Hero/HeroSlider";
 import Banner from "../sections/Hero/Hero";
+import { Type } from "lucide-react";
 
 const ShopLayout = () => {
   const [products , setProducts] = useState([]);
@@ -42,13 +43,8 @@ const ShopLayout = () => {
   },
 ]);
 const [selectedPrice, setSelectedPrice] = useState(null);
+const [selectedRating, setSelectedRating] = useState(null);
 
-
-
-  const priceRanges = [{id: 1,min: 0,max: 5000,},
-                    {id: 2,min: 5000,max: 10000,},
-                    {id: 3,min: 10000,max: 15000,},
-                    {id: 4,min: 15000,max: 20000,},];
 
   useEffect(()=>{
     
@@ -98,8 +94,10 @@ const [selectedPrice, setSelectedPrice] = useState(null);
      getProducts();
   },[]);
 
-
-
+    const priceRanges = [{id: 1,min: 0,max: 5000,},
+                    {id: 2,min: 5000,max: 10000,},
+                    {id: 3,min: 10000,max: 15000,},
+                    {id: 4,min: 15000,max: 20000,},];
  const maxPrice = products.map((item)=>((Number(item.price)))).reduce((acc , curVal)=> acc + curVal,0);
  const selectedPriceObj = priceRanges.find((rang)=> rang.id === selectedPrice);
   const filterProducts = products.filter((product)=>{
@@ -115,9 +113,61 @@ const [selectedPrice, setSelectedPrice] = useState(null);
     
   })
 
+const ProductRatingExtract  = products.map((product)=> (
+  { 
+    rating: Number(product.rating), 
+  }
+));
 
+const productsRating = [
+  { 
+    id:1,
+    star: 5,
+    totalProducts : ProductRatingExtract.filter((product)=>product.rating === 5).length
+  },
+  { id:2,
+    star: 4,
+    totalProducts : ProductRatingExtract.filter((product)=>product.rating >= 4).length
+  },
+  { 
+    id:3,
+    star: 3,
+    totalProducts : ProductRatingExtract.filter((product)=>product.rating >= 3).length
+  }
+]
+
+const selectedRatingObj = productsRating.find((rating)=> rating.id === selectedRating);
+
+// const filterByRating = products.filter((product)=>{
+//   if (!selectedRatingObj) {
+//     return product;
+//   } else {
+//     const rating = Number(product.rating);
+//     // console.log(rating);
+//     // console.log(selectedRatingObj)
+//     return(
+//       rating >= selectedRatingObj?.star
+//     )
+//   }
+// })
+
+
+// const filterProducts = products.filter((product) => {
+
+//   const price = Number(product.prices.price);
+
+//   const rating = Number(product.rating);
   
+//   const matchPrice = selectedPriceObj
+//     ? price >= selectedPriceObj.min &&
+//       price <= selectedPriceObj.max
+//     : true;
+//   const matchRating = selectedRatingObj
+//     ? rating >= selectedRatingObj.star
+//     : true;
+//   return matchPrice && matchRating;
   
+// });
 
   return (
     <> 
@@ -125,7 +175,7 @@ const [selectedPrice, setSelectedPrice] = useState(null);
       <CategorySlider data={categories}/>
       <div className="flex gap-8  px-10">
         <div className="w-[300px] shrink-0">
-          <SidebarFilters  data={{categories,loader,priceRanges,setSelectedPrice ,selectedPrice}} />
+          <SidebarFilters  data={{categories,loader,priceRanges,setSelectedPrice ,selectedPrice , productsRating , setSelectedRating , selectedRating}} />
         </div>
 
         <div className="flex-1">
