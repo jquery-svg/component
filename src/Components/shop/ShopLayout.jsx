@@ -44,6 +44,7 @@ const ShopLayout = () => {
 ]);
 const [selectedPrice, setSelectedPrice] = useState(null);
 const [selectedRating, setSelectedRating] = useState(null);
+const [selectedProductStatus, setSelectedProductStatus] = useState(null);
 
 
   useEffect(()=>{
@@ -51,7 +52,9 @@ const [selectedRating, setSelectedRating] = useState(null);
      const getProducts = async ()=>{
       try {
          setLoader(true);
-         const response = await axios.get("/api/wp-json/wc/store/products"); 
+         const response = await axios.get("/api/wp-json/wc/store/products");
+         console.log(response.data);
+         
          const filterData =  response.data.map((product)=>(
            {
              id:product.id,
@@ -61,6 +64,8 @@ const [selectedRating, setSelectedRating] = useState(null);
              prices:product.prices,
              rating:product.average_rating,
              on_sale:product.on_sale,
+             is_in_stock: product.is_in_stock,
+
             }      
           ))
           const categoriesFilter = response.data[0].categories;
@@ -100,18 +105,18 @@ const [selectedRating, setSelectedRating] = useState(null);
                     {id: 4,min: 15000,max: 20000,},];
  const maxPrice = products.map((item)=>((Number(item.price)))).reduce((acc , curVal)=> acc + curVal,0);
  const selectedPriceObj = priceRanges.find((rang)=> rang.id === selectedPrice);
-  const filterProducts = products.filter((product)=>{
-    if (!selectedPriceObj) {
-      return products
-    }else{
-      const price = Number(product.prices.price)
-      return(
-        price >= selectedPriceObj.min && price <= selectedPriceObj.max
-      )
+  // const filterProducts = products.filter((product)=>{
+  //   if (!selectedPriceObj) {
+  //     return products
+  //   }else{
+  //     const price = Number(product.prices.price)
+  //     return(
+  //       price >= selectedPriceObj.min && price <= selectedPriceObj.max
+  //     )
 
-    }
+  //   }
     
-  })
+  // })
 
 const ProductRatingExtract  = products.map((product)=> (
   { 
@@ -151,23 +156,88 @@ const selectedRatingObj = productsRating.find((rating)=> rating.id === selectedR
 //   }
 // })
 
+// console.log(products);
+ 
+const inStockCount = products.filter((product)=>(
+       product.is_in_stock
+)).length;
 
-// const filterProducts = products.filter((product) => {
+const outOfStockCount = products.filter((product)=>(
+       product.is_in_stock !== true
+)).length;
 
-//   const price = Number(product.prices.price);
+const onSale = products.filter((product)=>(
+  product.on_sale
+)).length;
 
-//   const rating = Number(product.rating);
+// console.log(inStockCount);
+// console.log(outOfStockCount);
+// console.log(onSale);
+
+const productStatus = [
+  {
+    id:1,
+    label:  "In Stock",
+    count : inStockCount,
+     type: "inStock",
+  },
+  {
+    id:2,
+    label:  "Out of Stock",
+    count : outOfStockCount,
+    type: "outOfStock",
+  },
+  {
+    id:3,
+    label:  "On Sale",
+    count : onSale,
+    type: "onSale",
+  },
+]
+
+// console.log(productStatus[0].count);
+
+const selectedPrductStatusObj = productStatus.find((status)=>(status.id === selectedProductStatus));
+
+
+const filterProducts = products.filter((product) => {
+
+  const price = Number(product.prices.price);
   
-//   const matchPrice = selectedPriceObj
-//     ? price >= selectedPriceObj.min &&
-//       price <= selectedPriceObj.max
-//     : true;
-//   const matchRating = selectedRatingObj
-//     ? rating >= selectedRatingObj.star
-//     : true;
-//   return matchPrice && matchRating;
+  const rating = Number(product.rating);
+
+ 
+
+  const matchPrice = selectedPriceObj
+    ? price >= selectedPriceObj.min &&
+      price <= selectedPriceObj.max
+    : true;
+  const matchRating = selectedRatingObj
+    ? rating >= selectedRatingObj.star
+    : true;
+
+   let matchProductStatus = true;
+
+  if (selectedPrductStatusObj) {
+
+  if (selectedPrductStatusObj.type === "inStock") {
+
+  matchProductStatus = product.is_in_stock;
+      }
+
+     if (selectedPrductStatusObj.type === "outOfStock") {
+          matchProductStatus = !product.is_in_stock;
+     }
+
+         if (selectedPrductStatusObj.type === "onSale") {
+    matchProductStatus = product.on_sale;
+  }
+
+}
+       
+  return matchPrice && matchRating && matchProductStatus ;
   
-// });
+});
 
   return (
     <> 
@@ -175,7 +245,8 @@ const selectedRatingObj = productsRating.find((rating)=> rating.id === selectedR
       <CategorySlider data={categories}/>
       <div className="flex gap-8  px-10">
         <div className="w-[300px] shrink-0">
-          <SidebarFilters  data={{categories,loader,priceRanges,setSelectedPrice ,selectedPrice , productsRating , setSelectedRating , selectedRating}} />
+          <SidebarFilters  data={{categories,loader,priceRanges,setSelectedPrice ,selectedPrice 
+            , productsRating , setSelectedRating , selectedRating , productStatus , selectedProductStatus , setSelectedProductStatus }} />
         </div>
 
         <div className="flex-1">
