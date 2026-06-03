@@ -4,6 +4,7 @@ import FilterByColor from "../../sections/Categories/FilterByColor";
 import PriceFilter from "../../sections/Categories/PriceFilter";
 import ProductStatusFilter from "../../sections/Categories/ProductStatusFilter";
 import RatingFilter from "../../sections/Categories/RatingFilter";
+import SocialCard from "../../sections/Categories/SocialLinks";
 import SocialLinks from "../../sections/Categories/SocialLinks";
 
 const SidebarFilters = (props) => {
@@ -15,9 +16,9 @@ const SidebarFilters = (props) => {
       <PriceFilter data={props.data} />
       <RatingFilter data={props.data} />
       <ProductStatusFilter data={props.data} />
-      <FilterByColor/>
+      <FilterByColor data={props.data}/>
       <BrandsFilter/>
-      <SocialLinks/>
+      <SocialCard/>
     </div>
   );
 };

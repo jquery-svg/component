@@ -1,12 +1,18 @@
+import { ImSpinner2 } from "react-icons/im";
 const ProductStatusFilter = (props) => {
 
-  const {productStatus, selectedProductStatus , setSelectedProductStatus} = props.data;
+  const {productStatus, selectedProductStatus , setSelectedProductStatus , loader} = props.data;
   return (
     <div>
-      <h2 className="text-[22px] font-bold ">Product Status</h2>
+      <h2 className="text-sm font-bold ">Product Status</h2>
       <div className="flex flex-col gap-1 ps-4 ">
         {
-          productStatus.map((status)=>(
+          loader ? 
+                <div className="flex items-center justify-center w-full h-[300px]">
+                <ImSpinner2 className="animate-spin text-5xl text-black" />
+                </div>
+          :
+           productStatus.map((status)=>(
             <label key={status.id} className="flex items-center justify-between">
           <div className="flex items-center gap-3">
             <input type="checkbox"

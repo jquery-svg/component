@@ -23,9 +23,9 @@ const ProductGrid = (props) => {
 
   return (
     <>
-    <div className="w-full ml-auto min-h-screen bg-white p-6 border border-black">
+    <div className="w-full ml-auto min-h-screen bg-white p-6 ">
     
-      <div className="flex items-center justify-between border border-black p-4 mb-6">
+      <div className="flex items-center justify-between  p-4 mb-6">
     
         <div className="flex items-center gap-3">
           <div className="w-4 h-4"><BsGrid3X3Gap className="w-full h-full" onClick={(e)=>setGrid(3)} /></div>

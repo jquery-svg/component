@@ -1,21 +1,26 @@
 import { useState } from "react";
-
+import { ImSpinner2 } from "react-icons/im";
 const PriceFilter = (props) => {
 
 
 // console.log(props);
 
- const {priceRanges , setSelectedPrice ,selectedPrice} = props.data;
+ const {priceRanges , setSelectedPrice ,selectedPrice , loader} = props.data;
 //  console.log(priceRanges);
 //  console.log(setSelectedPrice);
  
 
   return (
     <div className=" w-60 border-b border-gray-300 pb-6">
-      <h2 className="text-[22px] font-bold mb-2">Filter By Price</h2>
+      <h2 className="text-sm font-bold mb-2">Filter By Price</h2>
 
       <div className="flex justify-center ps-5 items-start flex-col gap-1">
-        {priceRanges.map((range) => (
+        {
+        loader ? 
+                <div className="flex items-center justify-center w-full h-[300px]">
+                <ImSpinner2 className="animate-spin text-5xl text-black" />
+                </div>
+       : priceRanges.map((range) => (
           <label key={range.id} className="flex items-center gap-3">
             <input
               type="checkbox"

@@ -1,18 +1,23 @@
 import { FaStar } from "react-icons/fa";
+import { ImSpinner2 } from "react-icons/im";
 const RatingFilter = (props) => {
 
 
-const {productsRating , selectedRating , setSelectedRating} = props.data;
+const {productsRating , selectedRating , setSelectedRating , loader} = props.data;
 
   // console.log(productsRating);
   // console.log(selectedRating);
   
   return (
     <div className="border-b border-gray-300 pb-6">
-      <h2 className="text-[22px] font-bold mb-5">Filter By Rating</h2>
+      <h2 className="text-sm font-bold mb-5">Filter By Rating</h2>
       <div className="flex flex-col justify-center gap-2">
         {
-          productsRating.map((productStar)=>(
+          loader ? 
+                <div className="flex items-center justify-center w-full h-[300px]">
+                <ImSpinner2 className="animate-spin text-5xl text-black" />
+                </div>
+          : productsRating.map((productStar)=>(
           <label className="flex items-center justify-between group hover:cursor-pointer" key={productStar.id}>
           <div className="flex items-center gap-3">
             <input type="checkbox" 

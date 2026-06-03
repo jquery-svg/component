@@ -5,6 +5,7 @@ import axios from "axios";
 import CategorySlider from "../sections/Hero/HeroSlider";
 import Banner from "../sections/Hero/Hero";
 import { Type } from "lucide-react";
+import TopNavbar from "../layout/Header/TopNavbar";
 
 const ShopLayout = () => {
   const [products , setProducts] = useState([]);
@@ -45,6 +46,7 @@ const ShopLayout = () => {
 const [selectedPrice, setSelectedPrice] = useState(null);
 const [selectedRating, setSelectedRating] = useState(null);
 const [selectedProductStatus, setSelectedProductStatus] = useState(null);
+const [selectedProductColor, setSelectedProductColor] = useState(null);
 
 
   useEffect(()=>{
@@ -53,7 +55,7 @@ const [selectedProductStatus, setSelectedProductStatus] = useState(null);
       try {
          setLoader(true);
          const response = await axios.get("/api/wp-json/wc/store/products");
-         console.log(response.data);
+        //  console.log(response.data);
          
          const filterData =  response.data.map((product)=>(
            {
@@ -65,6 +67,7 @@ const [selectedProductStatus, setSelectedProductStatus] = useState(null);
              rating:product.average_rating,
              on_sale:product.on_sale,
              is_in_stock: product.is_in_stock,
+             colorCategories: product.attributes[0].terms,
 
             }      
           ))
@@ -194,10 +197,24 @@ const productStatus = [
     type: "onSale",
   },
 ]
-
-// console.log(productStatus[0].count);
-
 const selectedPrductStatusObj = productStatus.find((status)=>(status.id === selectedProductStatus));
+
+// console.log(products);
+const colorData = [...products.map((product)=>([...product.colorCategories]))]
+
+const colorName = colorData.flat()
+
+// console.log(colorName);
+
+const uniqueColorsName = [];
+
+colorName.forEach(item =>{
+  if (!uniqueColorsName.includes(item.slug)) {
+    uniqueColorsName.push(item.slug)
+  }
+});
+
+// console.log(uniqueColorsName);
 
 
 const filterProducts = products.filter((product) => {
@@ -234,19 +251,40 @@ const filterProducts = products.filter((product) => {
   }
 
 }
+
+
+let matchColor = true;
+
+if (selectedProductColor) {
+
+  matchColor = product.colorCategories.some((color) => {
+
+    if (color.slug === selectedProductColor) {
+      return true;
+    }
+
+  });
+
+}
+
+
        
-  return matchPrice && matchRating && matchProductStatus ;
+  return matchPrice && matchRating && matchProductStatus && matchColor ;
   
 });
 
+
   return (
     <> 
+    <TopNavbar/>
       <Banner/>
       <CategorySlider data={categories}/>
       <div className="flex gap-8  px-10">
         <div className="w-[300px] shrink-0">
           <SidebarFilters  data={{categories,loader,priceRanges,setSelectedPrice ,selectedPrice 
-            , productsRating , setSelectedRating , selectedRating , productStatus , selectedProductStatus , setSelectedProductStatus }} />
+            , productsRating , setSelectedRating , selectedRating , 
+            productStatus , selectedProductStatus , setSelectedProductStatus, 
+            uniqueColorsName , selectedProductColor , setSelectedProductColor }} />
         </div>
 
         <div className="flex-1">
