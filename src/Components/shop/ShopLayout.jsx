@@ -6,6 +6,8 @@ import CategorySlider from "../sections/Hero/HeroSlider";
 import Banner from "../sections/Hero/Hero";
 import { Type } from "lucide-react";
 import TopNavbar from "../layout/Header/TopNavbar";
+import { navbar } from "../../data/navbar";
+import SigninSidebar from "../slide bar/SigninSidbar";
 
 const ShopLayout = () => {
   const [products , setProducts] = useState([]);
@@ -47,6 +49,8 @@ const [selectedPrice, setSelectedPrice] = useState(null);
 const [selectedRating, setSelectedRating] = useState(null);
 const [selectedProductStatus, setSelectedProductStatus] = useState(null);
 const [selectedProductColor, setSelectedProductColor] = useState(null);
+
+
 
 
   useEffect(()=>{
@@ -273,10 +277,12 @@ if (selectedProductColor) {
   
 });
 
+// console.log(navbar);
+
 
   return (
     <> 
-    <TopNavbar/>
+    <TopNavbar data={navbar}/>
       <Banner/>
       <CategorySlider data={categories}/>
       <div className="flex gap-8  px-10">
@@ -291,6 +297,7 @@ if (selectedProductColor) {
           <ProductGrid  data={{filterProducts,loader,erorr,productsHover,setProductsHover}}/>
         </div>
       </div>
+  
     </>
   );
 };
