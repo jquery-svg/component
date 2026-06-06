@@ -30,7 +30,7 @@ const [activeSidebar , setActiveSidebar] = useState(null);
             <ul className=" w-full flex justify-start  gap-2 items-center ">
               {
                 navbar.search.tags.map((tag)=>(
-                <li key={tag.id}>{tag.title}<span className="ms-3">|</span></li>
+                <li className=" cursor-pointer" key={tag.id}>{tag.title}<span className="ms-3">|</span></li>
                 ))
               }
               </ul>       

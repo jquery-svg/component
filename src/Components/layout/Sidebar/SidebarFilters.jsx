@@ -11,7 +11,7 @@ const SidebarFilters = (props) => {
 
   
   return (
-    <div className="w-full bg-[#F5F5F5] p-5 rounded-xl flex flex-col gap-8">
+    <div className="w-full bg-[#F5F5F5] p-3 rounded-xl flex flex-col gap-3">
       <CategoryFilter data={props.data} />
       <PriceFilter data={props.data} />
       <RatingFilter data={props.data} />

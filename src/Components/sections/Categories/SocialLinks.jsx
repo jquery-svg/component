@@ -8,7 +8,7 @@ import { RiTwitterXLine } from "react-icons/ri";
 
 const SocialCard = () => {
   return (
-    <div className="w-[300px] bg-[#f3f3f3] p-1 font-sans">
+    <div className="w-full bg-[#f3f3f3] p-1 font-sans ">
       <div>
         <h2 className="text-sm font-semibold text-black mb-3">Social Links</h2>
 

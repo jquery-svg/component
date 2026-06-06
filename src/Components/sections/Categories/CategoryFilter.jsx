@@ -8,7 +8,7 @@ const CategoryFilter = (props) => {
     {...item,stock:stock[index]}
   ))
   return (
-    <div className=" pb-1 pt-16 border">
+    <div className=" pb-1 pt-5 ">
       <h2 className="text-sm font-bold mb-2">All Categories</h2>
       <div className="relative mb-2">
         <input

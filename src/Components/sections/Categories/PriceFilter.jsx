@@ -11,7 +11,7 @@ const PriceFilter = (props) => {
  
 
   return (
-    <div className=" w-60 border-b border-gray-300 pb-6">
+    <div className=" w-60  pb-3">
       <h2 className="text-sm font-bold mb-2">Filter By Price</h2>
 
       <div className="flex justify-center ps-5 items-start flex-col gap-1">

@@ -9,8 +9,8 @@ const {productsRating , selectedRating , setSelectedRating , loader} = props.dat
   // console.log(selectedRating);
   
   return (
-    <div className="border-b border-gray-300 pb-6">
-      <h2 className="text-sm font-bold mb-5">Filter By Rating</h2>
+    <div className="pb-3">
+      <h2 className="text-sm font-bold mb-2">Filter By Rating</h2>
       <div className="flex flex-col justify-center gap-2">
         {
           loader ? 

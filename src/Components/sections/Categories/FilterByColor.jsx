@@ -8,7 +8,7 @@ export default function FilterByColor(props) {
   
 
   return (
-    <div className="w-[300px] bg-[#f3f3f3] p-1 ">
+    <div className="w-full bg-[#f3f3f3] p-1 ">
       <h2 className="text-sm font-semibold text-black mb-3">
         Filter By Color
       </h2>

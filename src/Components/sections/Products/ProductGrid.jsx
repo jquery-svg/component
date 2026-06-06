@@ -23,9 +23,9 @@ const ProductGrid = (props) => {
 
   return (
     <>
-    <div className="w-full ml-auto min-h-screen bg-white p-6 ">
+    <div className="w-full ml-auto min-h-screen bg-white p-2">
     
-      <div className="flex items-center justify-between  p-4 mb-6">
+      <div className="flex items-center justify-between  p-4 mb-5">
     
         <div className="flex items-center gap-3">
           <div className="w-4 h-4"><BsGrid3X3Gap className="w-full h-full" onClick={(e)=>setGrid(3)} /></div>
@@ -34,7 +34,7 @@ const ProductGrid = (props) => {
           <div className="w-4 h-4"><List className="w-full h-full" onClick={(e)=>setGrid(1)}/></div>
         </div>
         <div className="flex h-9 items-center gap-4">
-          <div className=" flex gap-2 border border-black px-4 py-2">
+          <div className=" flex gap-2  px-4 py-2">
             <span className="text-[16px] font-medium text-gray-700">Show</span>
             <select className="outline-none w-10 text-[16px] bg-transparent">
               {itemsPerPage.map((item,index)=>(
@@ -44,7 +44,7 @@ const ProductGrid = (props) => {
             </select>
           </div>
 
-          <div className="border border-black">
+          <div className="">
               <select value={selected}
                  onChange={(e) => setSelected(e.target.value)}
                 className="w-[220px] h-9 p-1
@@ -64,15 +64,17 @@ const ProductGrid = (props) => {
         grid === 4 ? "grid grid-cols-4 gap-3" :
         grid === 5 ? "grid grid-cols-5 gap-3":
         grid === 1 ? "grid grid-cols-1 gap-3":
-        "grid grid-cols-1 gap-4"}>
-      {loader ? <div className="flex items-center justify-center w-full ms-72 h-screen">
-      <ImSpinner2 className="animate-spin text-5xl text-black" />
-    </div> : filterProducts.length === 0 ? <div className=" relative left-80 top-40 text-3xl "><h1>NO Products</h1></div>: 
-    filterProducts.map((product)=>(
+        "grid grid-cols-1 gap-4 "}>
+      {loader 
+      ? <div className="flex items-center justify-center w-full ms-72 h-screen ">
+        <ImSpinner2 className="animate-spin text-5xl text-black" />
+         </div> 
+    : filterProducts.length === 0 ? <div className=" relative left-80 top-40 text-3xl "><h1>NO Products</h1></div>
+    : filterProducts.map((product)=>(
               <div key={product.id}
               onMouseEnter={()=>setProductsHover(product.id)}
               onMouseLeave={()=>setProductsHover(null)}
-              className="h-[450px]">
+              className="h-[450px] ">
               <ProductsCard product={{product,productsHover}} />
         </div>
            ))

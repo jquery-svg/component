@@ -9,7 +9,7 @@ const brands = [
 
 export default function BrandsFilter() {
   return (
-    <div className="w-[300px] bg-[#f5f5f5] p-1 ">
+    <div className="w-full  bg-[#f5f5f5] p-1 ">
       <h2 className="text-sm font-semibold text-black mb-3">
         Brands
       </h2>

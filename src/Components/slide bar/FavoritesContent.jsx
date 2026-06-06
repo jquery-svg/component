@@ -13,15 +13,15 @@ const FavoritesContent = (props) => {
            onClick={()=> setOpen(null)}><IoCloseOutline className="text-xl text-[#4B4B4B]" /></button>
       <div className="flex items-center justify-center gap-2 border-b border-gray-300 py-5">
         <FiHeart className="text-2xl" />
-        <h1 className="text-2xl font-medium uppercase">
+        <h1 className="text-sm font-medium uppercase">
           FAVORITES
         </h1>
       </div>
       <div className="flex flex-col items-center justify-center gap-5 py-10 px-5">
-        <p className="text-gray-600 text-center">
+        <p className="text-gray-600 text-xs text-center">
           No products in the wishlist.
         </p>
-        <button className="bg-[#00796B] text-white px-8 py-3 rounded-xl font-semibold hover:bg-[#00695C] transition-all duration-300">
+        <button className="bg-[#00796B] text-xs text-white px-8 py-3 rounded-xl font-semibold hover:bg-[#00695C] transition-all duration-300">
           RETURN TO SHOP
         </button>
       </div>

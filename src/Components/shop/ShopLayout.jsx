@@ -8,6 +8,7 @@ import { Type } from "lucide-react";
 import TopNavbar from "../layout/Header/TopNavbar";
 import { navbar } from "../../data/navbar";
 import SigninSidebar from "../slide bar/SigninSidbar";
+import Navbar from "../navbar/Navbar";
 
 const ShopLayout = () => {
   const [products , setProducts] = useState([]);
@@ -283,10 +284,11 @@ if (selectedProductColor) {
   return (
     <> 
     <TopNavbar data={navbar}/>
+      <Navbar/>
       <Banner/>
-      <CategorySlider data={categories}/>
-      <div className="flex gap-8  px-10">
-        <div className="w-[300px] shrink-0">
+      <CategorySlider data={{categories , loader}}/>
+      <div className="flex  px-10">
+        <div className="w-[300px]">
           <SidebarFilters  data={{categories,loader,priceRanges,setSelectedPrice ,selectedPrice 
             , productsRating , setSelectedRating , selectedRating , 
             productStatus , selectedProductStatus , setSelectedProductStatus, 

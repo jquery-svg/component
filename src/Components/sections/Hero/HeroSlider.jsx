@@ -1,9 +1,16 @@
+import { ImSpinner2 } from "react-icons/im";
 const CategorySlider = (props) => {
+  const {loader , categories} = props.data
+
   
   return (
-    <div className="w-full bg-white py-10 px-16 border border-black">
-      <div className=" flex items-start justify-between gap-8 overflow-x-auto">
-        {props.data.map((item) => (
+    <div className="w-full bg-white py-1 px-16">
+      <div className=" flex items-start  gap-7 overflow-x-auto">
+        {
+         loader ? <div className="flex items-center pe-60 justify-center w-full ms-72">
+               <ImSpinner2 className="animate-spin text-5xl text-black" />
+             </div> :
+        categories.map((item) => (
           <div
             key={item.id}
             className="min-w-[110px] flex flex-col items-center text-center cursor-pointer"
