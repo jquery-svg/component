@@ -9,6 +9,8 @@ import { testimonialPeople } from "../data/data3";
 import { testimonialData } from "../data/data4";
 import Slider from "../Components/demo/Demo";
 import ShopLayout from "../Components/shop/ShopLayout";
+import Navbar from "../Components/dashboardLayout/layout/Navbar";
+import Sidebar from "../Components/dashboardLayout/layout/Sidebar";
 // import CounterApp from "../Components/counterApp/CounterApp";
 const Home = () => {
   return (
@@ -31,8 +33,10 @@ const Home = () => {
       {/* <CounterApp/>  */}
 
 
-  <ShopLayout/>
+  {/* <ShopLayout/> */}
  
+ {/* <Navbar/> */}
+ <Sidebar/>
 
 
 

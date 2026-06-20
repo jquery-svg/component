@@ -9,7 +9,7 @@ import Cart from "../cart/Cart";
 function Navbar() {  
  return (
     <>
-      <nav className="flex justify-center items-center px-20">
+      <nav className="flex justify-center items-center px-20 sticky top-0 z-40 bg-white">
         <div className="flex justify-between items-center w-full">
           <div><MegaMenu/></div>
           <div className="">

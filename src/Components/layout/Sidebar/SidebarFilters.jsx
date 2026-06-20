@@ -17,7 +17,7 @@ const SidebarFilters = (props) => {
       <RatingFilter data={props.data} />
       <ProductStatusFilter data={props.data} />
       <FilterByColor data={props.data}/>
-      <BrandsFilter/>
+      <BrandsFilter data={props.data}/>
       <SocialCard/>
     </div>
   );

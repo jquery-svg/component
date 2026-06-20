@@ -7,7 +7,10 @@ const brands = [
   { name: "Oculus Rift", count: 2, checked: false },
 ];
 
-export default function BrandsFilter() {
+export default function BrandsFilter(props) {
+  const {search , setSearch} = props.data
+
+  
   return (
     <div className="w-full  bg-[#f5f5f5] p-1 ">
       <h2 className="text-sm font-semibold text-black mb-3">
@@ -17,6 +20,8 @@ export default function BrandsFilter() {
         <input
           type="text"
           placeholder="Find a brand"
+          value={search}
+          onChange={(e)=> setSearch(e.target.value)}
           className="w-full h-7 border border-gray-300 rounded-md bg-white px-4 pr-10 text-xs outline-none placeholder:text-gray-500"
         />
 

@@ -50,7 +50,7 @@ const [selectedPrice, setSelectedPrice] = useState(null);
 const [selectedRating, setSelectedRating] = useState(null);
 const [selectedProductStatus, setSelectedProductStatus] = useState(null);
 const [selectedProductColor, setSelectedProductColor] = useState(null);
-
+const [search, setSearch] = useState("");
 
 
 
@@ -60,7 +60,7 @@ const [selectedProductColor, setSelectedProductColor] = useState(null);
       try {
          setLoader(true);
          const response = await axios.get("/api/wp-json/wc/store/products");
-        //  console.log(response.data);
+         console.log(response.data);
          
          const filterData =  response.data.map((product)=>(
            {
@@ -272,14 +272,17 @@ if (selectedProductColor) {
 
 }
 
+const searchPeoductsByName = product.name.toLowerCase().includes(search.toLowerCase());
 
        
-  return matchPrice && matchRating && matchProductStatus && matchColor ;
+  return matchPrice && matchRating && matchProductStatus && matchColor && searchPeoductsByName ;
   
 });
 
 // console.log(navbar);
 
+
+// console.log(products);
 
   return (
     <> 
@@ -292,7 +295,7 @@ if (selectedProductColor) {
           <SidebarFilters  data={{categories,loader,priceRanges,setSelectedPrice ,selectedPrice 
             , productsRating , setSelectedRating , selectedRating , 
             productStatus , selectedProductStatus , setSelectedProductStatus, 
-            uniqueColorsName , selectedProductColor , setSelectedProductColor }} />
+            uniqueColorsName , selectedProductColor , setSelectedProductColor , search , setSearch }} />
         </div>
 
         <div className="flex-1">

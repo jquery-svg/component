@@ -22,19 +22,22 @@ const CategoryFilter = (props) => {
           className="absolute top-1/2 right-3 -translate-y-1/2 text-gray-500"
         />
       </div>
-      <div className="flex flex-col  ps-5">
+      <div className="flex flex-col gap-2  ps-5">
         {
         props.data.loader ? 
         <div className="flex items-center justify-center w-full h-[300px]">
         <ImSpinner2 className="animate-spin text-5xl text-black" />
         </div>
         :updateData.map((item,index)=>(
-          <label key={item?.id} className="flex items-center justify-between">
+          <label key={item?.id} className="flex items-center justify-between group hover:cursor-pointer">
           <div className="flex items-center gap-3">
-            <input type="checkbox" />
+            <input type="checkbox" 
+             className="opacity-0 group-hover:opacity-100 checked:opacity-100 transition-all duration-500 cursor-pointer"
+            />
             <p className="text-xs">{item?.name}</p>
+
           </div>
-          <span className="w-6 h-6 bg-white rounded flex items-center justify-center text-xs">
+          <span className="w-5 h-4  flex justify-center items-center  text-xs text-black group-hover:text-white group-hover:bg-black duration-500 transition-all rounded">
             {item?.stock}
           </span>
         </label>
