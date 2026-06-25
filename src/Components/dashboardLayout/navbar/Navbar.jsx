@@ -3,14 +3,19 @@ import { FiMoon } from "react-icons/fi";
 import { HiOutlineMenuAlt3 } from "react-icons/hi";
 import { FiBell } from "react-icons/fi";
 import { FiChevronDown } from "react-icons/fi";
-const Navbar = () => {
+import { BsNutFill } from "react-icons/bs";
+const Navbar = (props) => {
+  const {openSlide , setOpenSlide} = props.data;
+
   return (
     <>
-      <div className="w-full h-16 px-7 flex justify-between items-center border border-black">
+      <div 
+  
+      className="w-full pt-5 h-16 px-7 flex justify-between items-center border border-black">
         <div>
           <ul className="flex gap-5 justify-center items-center">
             <li>
-              <button>
+              <button onClick={()=>setOpenSlide(openSlide === 300 ? 80 : 300)}>
                 <HiOutlineMenuAlt3 size={30} />
               </button>
             </li>

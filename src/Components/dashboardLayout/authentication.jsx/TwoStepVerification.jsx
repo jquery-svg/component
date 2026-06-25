@@ -1,0 +1,9 @@
+const  TwoStepVerification = () => {
+  return (
+    <>
+    <div>TwoStepVerification</div>
+    </>
+  )
+}
+
+export default TwoStepVerification;

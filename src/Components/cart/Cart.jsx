@@ -18,7 +18,7 @@ const Cart = () => {
             )
          }
 
-         {/* Cart Slider */}
+   
          <div
             className={`
                fixed top-0 right-0
@@ -29,13 +29,13 @@ const Cart = () => {
             `}
          >
 
-            {/* Top */}
+      
             <div className="flex justify-between items-center">
                <h1 className="text-2xl font-bold">Shopping Cart</h1>
                <button onClick={() => setOpenCart(false)}>✖</button>
             </div>
 
-            {/* Cart Items */}
+        
             <div className="mt-8 flex flex-col gap-16">
             
                <div className="flex gap-2">
