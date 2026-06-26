@@ -1,0 +1,89 @@
+{
+  "dashboardCards": [
+    {
+    "id": 1,
+    "title": "Customers",
+    "value": 3782,
+    "growth": 11.01,
+    "status": "up",
+    "icon":"FiUsers"
+  },
+  {
+    "id": 2,
+    "title": "Orders",
+    "value": 5359,
+    "growth": 9.05,
+    "status": "down",
+    "icon":"HiOutlineCube"
+  }
+  ],
+  "monthlyTarget": {
+  "percentage": 75.55,
+  "growth": 10,
+  "target": 20000,
+  "revenue": 20000,
+  "today": 20000
+  },
+
+  "monthlySales": [
+ { 
+  "month": "Jan",
+  "sales": 150 
+},
+  { 
+    "month": "Feb", 
+    "sales": 370
+ },
+  {
+   "month": "Mar",
+   "sales": 180 
+},
+  { 
+   "month": "Apr",
+   "sales": 280 
+}
+],
+
+
+  "statisticsData": [
+{
+    "month": "Jan",
+    "sales": 180,
+    "revenue": 40
+  },
+  {
+    "month": "Feb",
+    "sales": 190,
+    "revenue": 30
+  }
+  ],
+  "customerDemographic": [
+      {
+    "country": "USA",
+    "customers": 2379,
+    "percentage": 79
+  },
+  {
+    "country": "France",
+    "customers": 589,
+    "percentage": 23
+  }
+
+  ],
+  "recentOrders": [
+     {
+    "id": 1,
+    "productName": "Macbook Pro 13",
+    "category": "Laptop",
+    "price": 2399,
+    "status": "Delivered"
+  },
+  {
+    "id": 2,
+    "productName": "Apple Watch Ultra",
+    "category": "Watch",
+    "price": 879,
+    "status": "Pending"
+  }
+  ]
+}
